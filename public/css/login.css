@@ -34,7 +34,7 @@ body {
 .card_login {
     width: 500px;
     height: 500px;
-    background-color: #262421ac;
+    background-color: #262421c5;
     border-radius: 30px;
     border: 3px solid var(--verde-escuro);
     display: flex;
