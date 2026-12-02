@@ -111,7 +111,7 @@
 
                     setTimeout(() => {
                         window.location = "login.html";
-                    }, "2000");
+                    }, "500");
 
                 } else {
                     throw "Houve um erro ao tentar realizar o cadastro!";
@@ -190,10 +190,6 @@
             txt_verificarConfirmar.innerHTML = `<p style="color: #c94c4c;">A senha e a confirmação estão diferentes</p>`;
             return;
         }
-
-
-
-
 
         if (emailValido && nomeValido && senhaValida) {
             alert("Cadastro realizado com sucesso");
