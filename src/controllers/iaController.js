@@ -57,7 +57,6 @@ async function jogar(req, res) {
         }
         // const resultado = JSON.parse(respostaIA);
 
-        console.log(respostaIA);
         return res.status(200).send(respostaIA);
 
     } catch (erro) {
