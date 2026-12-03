@@ -185,7 +185,7 @@ async function gerarResposta(pergunta) {
 async function gerarLance(historico) {
     mensagem_bot.innerText = "Calculando o melhor lance...";
 
-    const response = await fetch('/ia/analisar', {
+    const response = await fetch('/ia/jogar', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
@@ -193,11 +193,11 @@ async function gerarLance(historico) {
         body: JSON.stringify({ historico: historico })
     })
 
-    const data = await response.json();
+    const data = await response.text();
 
-    console.log(data.resultado);
+    console.log(data);
 
-    moverPecaBot(data.resultado);
+    moverPecaBot(data);
 };
 
 function moverPecaBot(lance) {
