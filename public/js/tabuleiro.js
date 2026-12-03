@@ -185,7 +185,7 @@ async function gerarResposta(pergunta) {
 async function gerarLance(historico) {
     mensagem_bot.innerText = "Calculando o melhor lance...";
 
-    const response = await fetch('http://localhost:3000/jogar', {
+    const response = await fetch('/ia/analisar', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
