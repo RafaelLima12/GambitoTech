@@ -20,6 +20,7 @@ var usuarioRouter = require("./src/routes/usuarios");
 var avisosRouter = require("./src/routes/avisos");
 var exercicioRouter = require("./src/routes/exercicios");
 var dashboardRouter = require("./src/routes/dashboard");
+var iaRouter = require("./src/routes/ia");
 
 
 app.use(express.json());
@@ -33,6 +34,7 @@ app.use("/usuarios", usuarioRouter);
 app.use("/avisos", avisosRouter);
 app.use("/exercicios", exercicioRouter);
 app.use("/dashboard", dashboardRouter);
+app.use("/ia", iaRouter)
 
 
 app.listen(PORTA_APP, function () {
