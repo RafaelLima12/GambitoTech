@@ -168,7 +168,7 @@ async function gerarResposta(pergunta) {
     console.log("Lance " + pergunta + " enviado");
     mensagem_bot.innerText = "Analisando...";
 
-    const response = await fetch('http://localhost:3000/perguntar', {
+    const response = await fetch('/ia/analisar', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
@@ -176,10 +176,10 @@ async function gerarResposta(pergunta) {
         body: JSON.stringify({ pergunta })
     });
 
-    const data = await response.json();
+    const data = await response.text();
 
-    console.log(data.resultado);
-    mensagem_bot.innerText = data.resultado;
+    console.log(data);
+    mensagem_bot.innerText = data;
 }
 
 async function gerarLance(historico) {
@@ -187,8 +187,8 @@ async function gerarLance(historico) {
 
     const response = await fetch('http://localhost:3000/jogar', {
         method: 'POST',
-        headers: { 
-            'Content-Type': 'application/json' 
+        headers: {
+            'Content-Type': 'application/json'
         },
         body: JSON.stringify({ historico: historico })
     })
