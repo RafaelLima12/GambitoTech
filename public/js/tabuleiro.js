@@ -102,7 +102,7 @@ function moverPeca(idCasa) {
 
         if (usoBot) {
             console.log("Enviei o lance para o bot analisar");
-            gerarResposta(notacao);
+            gerarResposta(historico);
         } else if (botJogar) {
             console.log("Enviei o lance para o bot jogar");
             gerarLance(historico);
@@ -164,8 +164,8 @@ function habilitarBotJogar() {
 }
 
 // BobbyBot avaliacao do lance
-async function gerarResposta(pergunta) {
-    console.log("Lance " + pergunta + " enviado");
+async function gerarResposta(historico) {
+    console.log("Lance " + historico + " enviado");
     mensagem_bot.innerText = "Analisando...";
 
     const response = await fetch('/ia/analisar', {
@@ -173,7 +173,7 @@ async function gerarResposta(pergunta) {
         headers: {
             'Content-Type': 'application/json'
         },
-        body: JSON.stringify({ pergunta })
+        body: JSON.stringify({ historico })
     });
 
     const data = await response.text();

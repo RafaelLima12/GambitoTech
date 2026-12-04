@@ -1,10 +1,10 @@
 var client = require("../config/iaConfig");
 
 async function analisar(req, res) {
-    const lance = req.body.pergunta;
+    const historico = req.body.historico;
     const input = `Você é um analista técnico de xadrez do site GambitoTech.
-                            O lance jogado no tabuleiro foi: ${lance}
-                            Analise este lance de forma EXTREMAMENTE CURTA E OBJETIVA. Responda ESTRITAMENTE no formato abaixo, limitando-se a no máximo duas frases por tópico:
+                            Os lances jogados no tabuleiro foram: ${historico}
+                            Analise o último lance de forma EXTREMAMENTE CURTA E OBJETIVA. Responda ESTRITAMENTE no formato abaixo, limitando-se a no máximo duas frases por tópico:
 
                             Resumo: [Descreva em até 2 frases a estratégia do lance, as casas controladas e o nome da abertura].
                             Avaliação: [Dê uma classificação direta (ex: Excelente, Bom, Erro) e avalie tecnicamente em apenas 1 frase].`;
