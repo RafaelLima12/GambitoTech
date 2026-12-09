@@ -39,6 +39,21 @@
 
 <script>
 
+    let exercicios = [
+        {
+            "nome": "Mate do corredor",
+            "rating": 300,
+            "posicaoBrancas": "D-f2 T-g2 B-h2 R-g1"
+        },
+        {
+            "nome": "Mate escadinha",
+            "rating": 300,
+            "posicaoBrancas": "T-a1 T-a8"
+        }
+    ]
+
+    var exerciciosVar;
+
     function carregarTabuleiro() {
         const tabuleiro = document.getElementById("tabuleiro");
         var tabVar = "";
@@ -47,8 +62,8 @@
         for (let i = 0; i <= 7; i++) {
             let linha = `<div class="linha">`;
             for (let j = 8; j > 0; j--) {
-                let cor = 
-                linha += `<div class="casa ${(i+j)%2 == 0? "clara":"escura"}" id="${letras[i]+j}"></div>`;
+                let cor =
+                    linha += `<div class="casa ${(i + j) % 2 == 0 ? "clara" : "escura"}" id="${letras[i] + j}"></div>`;
             }
 
             linha += `</div>`;
@@ -56,7 +71,34 @@
         }
 
         tabuleiro.innerHTML = tabVar;
+        sortearExercicios();
     }
 
+    function sortearExercicios() {
+        exerciciosVar = exercicios;
 
+        console.log("exercicios sorteados");
+
+        posicionarExercicio(exercicios[0]);
+    }
+
+    function posicionarExercicio(posicionamento) {
+        var brancas = posicionamento.posicaoBrancas.split(" ");
+        // var pretas = posicionamento.posicionamantoPretas.split(" ");
+
+        for (let i = 0; i < brancas.length; i++) {
+            let pecaCasa = brancas[i].split("-");
+
+            let peca = '<img src="../assets/pecas/peao-branco.svg" alt="p" class="peca">';
+
+            if(pecaCasa[0] == "R") peca = '<img src="../assets/pecas/rei-branco.svg" alt="p" class="peca">';
+            else if (pecaCasa[0] == "D") peca = '<img src="../assets/pecas/dama-branca.svg" alt="p" class="peca">';
+            else if (pecaCasa[0] == "T") peca = '<img src="../assets/pecas/torre-branca.svg" alt="p" class="peca">'
+
+            console.log(brancas[i]);
+            document.getElementById(pecaCasa[1]).innerHTML = peca;
+        }
+
+        console.log("Posicionamento Finalizado")
+    }
 </script>

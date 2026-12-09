@@ -93,6 +93,11 @@ body {
     border: 5px solid var(--verde-escuro);
 }
 
+.peca{
+    width: 70px;
+    height: 70px;
+}
+
 .casa{
     display: flex;
     align-items: center;
