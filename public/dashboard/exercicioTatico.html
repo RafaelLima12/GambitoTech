@@ -43,7 +43,7 @@
         {
             "nome": "Mate do corredor",
             "rating": 300,
-            "posicaoBrancas": "D-f2 T-g2 B-h2 R-g1"
+            "posicaoBrancas": "p-f2 p-g2 p-h2 R-g1 T-a1 B-b2 C-f5 T-f1 D-h3"
         },
         {
             "nome": "Mate escadinha",
@@ -91,11 +91,12 @@
 
             let peca = '<img src="../assets/pecas/peao-branco.svg" alt="p" class="peca">';
 
-            if(pecaCasa[0] == "R") peca = '<img src="../assets/pecas/rei-branco.svg" alt="p" class="peca">';
+            if (pecaCasa[0] == "R") peca = '<img src="../assets/pecas/rei-branco.svg" alt="p" class="peca">';
             else if (pecaCasa[0] == "D") peca = '<img src="../assets/pecas/dama-branca.svg" alt="p" class="peca">';
-            else if (pecaCasa[0] == "T") peca = '<img src="../assets/pecas/torre-branca.svg" alt="p" class="peca">'
+            else if (pecaCasa[0] == "T") peca = '<img src="../assets/pecas/torre-branca.svg" alt="p" class="peca">';
+            else if (pecaCasa[0] == "B") peca = '<img src="../assets/pecas/bispo-branco.svg" alt="p" class="peca">';
+            else if (pecaCasa[0] == "C") peca = '<img src="../assets/pecas/cavalo-branco.svg" alt="p" class="peca">';
 
-            console.log(brancas[i]);
             document.getElementById(pecaCasa[1]).innerHTML = peca;
         }
 
